@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bubble Guard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="scripts/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <nav>
+
+    </nav>
+  </header>
+
+  <main>
+    
+    <section id="hero" class="hero hero--offset hero--bg" >
+      <div class="hero__content">
+        <h1 class="hero__title">Sauve ton temps avec <br class="mobile-br_title"> Bubble Guard</h1>
+        <p class="hero__description">Changez de vie en cassant votre routine malsaine.<br>
+          Augmentez votre productivité d'en moyenne 68% avec Bubble Guard.<br>
+          Votre bloqueur de contenu flexible et puissant.</p>
+      </div>
+    </section>
+
+    <section id="app" class="app" >
+      <button id="create-bubble-btn" class="btn btn--primary">Nouvelle bulle +</button> 
+      <div class="bubbles-list">
+      </div>
+    </section>
+  </main>
+
+  <footer>
+
+  </footer>
+  <div id="popup-overlay" class="popup-overlay">
+    <div class="popup">
+      <form class="popup__form" id="popup__form" action="" method="post">
+        <div class="popup__field">
+          <label class="popup__label" for="popup__bubble-name"></label>
+          <input id="popup__bubble-name" class="popup__input" name="bubbleName" placeholder="Donnez un nom à votre nouvelle bulle" type="text" maxlength="30">
+          <div class="bubble__block">
+            <h2 class="bubble__block--title">Liste de blocage</h2>
+            <div class="bubble__block--add-row">
+              <input class="bubble__block--field" name="bubbleBlock" placeholder="Ajouter un url, exemple: youtube.com" type="text" maxlength="2083">
+              <button class="btn btn--secondary btn--add" type="button" disabled>Ajouter</button>
+            </div>
+            <ul class="bubble__block--list" role="list">
+            </ul>
+            <div class="bubble__block--del-actions">
+              <div class="select-dropdown">
+                <button class="btn btn--secondary btn--select" type="button">Sélectionner ▾</button>
+                <ul class="select-dropdown__menu" hidden role="menu">
+                  <li><button class="btn--select-all" type="button" data-action="select-all">Tout sélectionner</button></li>
+                  <li><button class="btn--deselect-all" type="button" data-action="deselect-all">Tout désélectionner</button></li>
+                </ul>
+              </div>
+              <button class="btn btn--secondary btn--del-selected" type="button" disabled>Supprimer la sélection</button>
+            </div>
+          </div>
+        </div>
+        <div class="popup__actions">
+          <button class="btn btn--secondary btn--save" type="button" disabled>Valider</button>
+          <button class="btn btn--secondary btn--cancel" type="button">Annuler</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

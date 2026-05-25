@@ -1,0 +1,445 @@
+/* ==========================================================================
+   RESET & BASE
+   ========================================================================== */
+
+/* Box model universel */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Typo de base — respecte les prefs utilisateur/navigateur */
+html {
+  font-size: 100%;
+}
+
+/* Corps de page */
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  min-height: 100dvh; /* hauteur fiable sur mobile vs 100vh */
+}
+
+/* Formulaires héritent la typo — pas la font par défaut du navigateur */
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+/* Reset marges parasites */
+h1, h2, h3, h4, h5, h6,
+p {
+  margin: 0;
+}
+
+/* Listes : reset visuel SANS casser l'accessibilité screen reader
+   → si list-style: none, on ajoute role="list" dans le HTML         */
+ul, ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Focus : à ne JAMAIS supprimer, mais à adapter visuellement si besoin */
+:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+}
+
+
+/* ==========================================================================
+   TYPOGRAPHY
+   ========================================================================== */
+
+h1 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+}
+
+h2 {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+}
+
+
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
+
+.hero {
+  width: 100%;
+}
+
+.hero--bg {
+  background: linear-gradient(63deg, #71b1ff -0.14%, #2584f0 87%, #1a53b7);
+}
+
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 5% 1.35rem;
+}
+
+.hero__title {
+  color: rgb(255, 255, 255);
+  text-align: center;
+}
+
+.hero__description {
+  color: rgb(255, 255, 255);
+}
+
+/* Saut de ligne visible uniquement sur mobile (voir media query) */
+.mobile-br_title {
+  display: none;
+}
+
+
+/* ==========================================================================
+   APP LAYOUT
+   ========================================================================== */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 1440px;
+  margin: 2.5rem auto 0;
+  padding: 0 4%;
+  gap: 1.25rem;
+}
+
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+
+.btn {
+  padding: .75rem 1.25rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn--secondary {
+  color: rgb(0, 0, 0);
+  background-color: white;
+}
+
+.btn--primary {
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(63deg, #71b1ff -0.14%, #2584f0 87%, #1a53b7);
+  border: none;
+}
+
+/* Boutons désactivés : réduit l'opacité pour signaler l'état inactif */
+.btn--save:disabled,
+.btn--add:disabled,
+.btn--del-selected:disabled {
+  opacity: 0.5;
+}
+
+.btn--save,
+.btn--add {
+  pointer-events: auto;
+  opacity: 1;
+}
+
+.btn--add {
+  flex: 0 0 auto;
+}
+
+.btn--del-selected {
+  max-width: max-content;
+  max-height: max-content;
+}
+
+/* Boutons du dropdown de sélection (select all / deselect all) */
+.btn--select-all,
+.btn--deselect-all {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: .25rem .50rem;
+}
+
+
+/* ==========================================================================
+   POPUP & FORMS
+   ========================================================================== */
+
+/* Overlay invisible par défaut, activé via la classe .open */
+.popup-overlay {
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.popup-overlay.open {
+  visibility: visible;
+  pointer-events: auto;
+  opacity: 1;
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.55);
+}
+
+.popup {
+  width: min(92vw, 520px);
+  background-color: white;
+  gap: 1.5rem;
+  padding: 1.50rem;
+  border-radius: 4px;
+}
+
+.popup__input {
+  width: 100%;
+  padding: .25rem .50rem;
+  border-radius: 4px;
+  background-color: #f2f6fd;
+}
+
+/* Focus personnalisé pour les champs du popup (remplace l'outline par défaut) */
+.popup__input:focus-visible,
+.bubble__block--field:focus-visible {
+  outline: none;
+  box-shadow: 0 0 5px 2px #2584f0;
+}
+
+.popup__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: .75rem;
+}
+
+/* Bloc de gestion des urls à bloquer */
+.bubble__block {
+  display: flex;
+  flex-direction: column;
+  margin: 2rem 0;
+  gap: 0.75rem;
+}
+
+.bubble__block--add-row {
+  display: flex;
+  gap: .75rem;
+}
+
+.bubble__block--field {
+  flex: 1;
+  min-width: 5px;
+  background-color: #f2f6fd;
+  border-radius: 4px;
+  padding: .25rem .50rem;
+}
+
+/* Liste scrollable des urls bloquées */
+.bubble__block--list {
+  display: block;
+  background-color: #f2f6fd;
+  border-radius: 4px;
+  height: 240px;
+  padding: .30rem;
+  overflow-x: auto;
+  overflow-y: auto;
+}
+
+li.block--item {
+  white-space: nowrap;
+  cursor: pointer;
+  padding: .25rem .30rem;
+  border-bottom: 0.3px solid #f2f6fd;
+  border-radius: 4px;
+  min-width: max-content;
+  text-align: center;
+}
+
+li.block--item.selected {
+  background-color: #1a53b7;
+  color: #fafafa;
+  border-bottom: 0.3px solid #fafafa;
+}
+
+.bubble__block--del-actions {
+  display: flex;
+  flex-direction: row;
+  gap: .75rem;
+}
+
+/* Dropdown de sélection (select all / deselect all) */
+.select-dropdown {
+  position: relative;
+}
+
+.select-dropdown__menu {
+  position: absolute;
+  left: 0%;
+  z-index: 10;
+  background-color: #f2f6fd;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  min-width: max-content;
+}
+
+
+/* ==========================================================================
+   BUBBLES LIST
+   ========================================================================== */
+
+.bubbles-list {
+  border-left: 1px solid #d1d5db;
+  border-top: 1px solid #d1d5db;
+  min-height: 354px;
+  background-color: #fafafa;
+  width: 100%;
+  border-radius: 4px;
+}
+
+.bubble-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #d1d5db;
+  padding: .90rem;
+}
+
+/* Partie gauche de la row : nom + compteur */
+.bubble-list__row-elements {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: 5px;
+  min-width: 0px; /* nécessaire pour que text-overflow fonctionne dans un flex */
+}
+
+.bubble__name {
+  background: none;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bubble__count {
+  position: relative;
+  white-space: nowrap;
+  top: 2.2px;
+  font-size: .55rem;
+}
+
+/* Partie droite de la row : toggle + suppression */
+.bubble-list__row-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: .75rem;
+  padding-left: 2rem;
+}
+
+.bubble__del {
+  background: none;
+  border: none;
+  font-size: .90rem;
+  cursor: pointer;
+}
+
+
+/* ==========================================================================
+   TOGGLE SWITCH
+   ========================================================================== */
+
+.bubble__toggle-btn {
+  width: 60px;
+  height: 30px;
+  border-radius: 60px;
+  border: none;
+  cursor: pointer;
+  background: #ededed;
+  position: relative;
+  transition: background 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Knob (pastille blanche) du toggle */
+.knob {
+  position: absolute;
+  top: 2.5px;
+  left: 6px;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: rgb(255, 255, 255);
+  box-shadow: 0px 3px 12px rgba(0, 0, 0, 0.18);
+  transition: transform 0.45s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+/* État actif : fond dégradé bleu */
+.bubble__toggle-btn.active {
+  background: linear-gradient(63deg, #71b1ff -0.14%, #2584f0 87%, #1a53b7);
+}
+
+/* État actif : le knob glisse vers la droite */
+.bubble__toggle-btn.active .knob {
+  transform: translateX(23px);
+}
+
+.bubble__toggle-label {
+  position: relative;
+  bottom: 2.5px;
+  left: 14px;
+  font-size: .75rem;
+}
+
+/* État actif : le label "On" se positionne à droite */
+.bubble__toggle-btn.active .bubble__toggle-label {
+  position: relative;
+  left: auto;
+  right: 14px;
+  color: #ffffff;
+}
+
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+
+@media (max-width: 570px) {
+  .mobile-br_title {
+    display: block;
+  }
+}
+
+@media (min-width: 768px) {
+  .app {
+    padding: 0 12%;
+  }
+}
+
+@media (max-width: 380px) {
+  .bubble__name {
+    max-width: 90px;
+  }
+}
+
+@media (max-width: 350px) {
+  .bubble__block--del-actions {
+    flex-direction: column-reverse;
+  }
+}
+
+@media (max-width: 300px) {
+  .bubble-row {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
